@@ -1,0 +1,384 @@
+{
+ "out_pin": "/home/user/nat-shirt/out/v2_pin_crf18.mp4",
+ "out_yt": "/home/user/nat-shirt/out/v2_yt_crf18.mp4",
+ "shots": [
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/A_shirt.png",
+   "box0": [
+    760,
+    1440,
+    1520
+   ],
+   "box1": [
+    760,
+    1440,
+    1460
+   ],
+   "dur": 1.2,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Das war mal ein T-Shirt."
+     ],
+     null,
+     true
+    ]
+   ]
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/B_fertig.png",
+   "box0": [
+    760,
+    1440,
+    1460
+   ],
+   "box1": [
+    760,
+    1430,
+    1400
+   ],
+   "dur": 2.0,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Das war mal ein T-Shirt."
+     ],
+     null,
+     true
+    ]
+   ]
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/C_streifen.png",
+   "box0": [
+    760,
+    1351,
+    1520
+   ],
+   "box1": [
+    760,
+    1351,
+    1500
+   ],
+   "dur": 2.4,
+   "xfade_in": 0.5,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "altes Jersey-Shirt",
+      "Stoffschere · Nadel & Faden"
+     ],
+     "DU BRAUCHST"
+    ]
+   ]
+  },
+  {
+   "type": "video",
+   "dur": 2.8,
+   "xfade_in": 0.4,
+   "draw": "cut",
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "ca. 2 cm breite Streifen",
+      "quer einschneiden"
+     ],
+     "1 · SCHNEIDEN"
+    ]
+   ],
+   "src_pin": "/home/user/nat-shirt/seg/cut.mp4",
+   "core_y_pin": 0,
+   "src_yt": "/home/user/nat-shirt/segyt/cut.mp4",
+   "core_y_yt": 138.9
+  },
+  {
+   "type": "video",
+   "dur": 2.0,
+   "xfade_in": 0.4,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Ende eines Schnitts schräg",
+      "mit dem nächsten verbinden"
+     ],
+     "1 · SCHNEIDEN"
+    ]
+   ],
+   "src_pin": "/home/user/nat-shirt/seg/diag.mp4",
+   "core_y_pin": 0,
+   "src_yt": "/home/user/nat-shirt/segyt/diag.mp4",
+   "core_y_yt": 138.9
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/seg/diag_full_2s.png",
+   "box0": [
+    540,
+    960,
+    1080
+   ],
+   "box1": [
+    540,
+    960,
+    1080
+   ],
+   "dur": 4.4,
+   "draw": "diag",
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Ende eines Schnitts schräg",
+      "mit dem nächsten verbinden"
+     ],
+     "1 · SCHNEIDEN"
+    ]
+   ]
+  },
+  {
+   "type": "video",
+   "dur": 2.2,
+   "xfade_in": 0.5,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "3 gleich lange Stücke",
+      "festklemmen, flechten"
+     ],
+     "2 · FLECHTEN"
+    ]
+   ],
+   "src_pin": "/home/user/nat-shirt/seg/braid.mp4",
+   "core_y_pin": 0,
+   "src_yt": "/home/user/nat-shirt/segyt/braid.mp4",
+   "core_y_yt": 268.5
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/F_flechten.png",
+   "box0": [
+    760,
+    1548,
+    1520
+   ],
+   "box1": [
+    760,
+    1548,
+    1480
+   ],
+   "dur": 4.0,
+   "xfade_in": 0.4,
+   "draw": "braid",
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "3 gleich lange Stücke",
+      "festklemmen, flechten"
+     ],
+     "2 · FLECHTEN"
+    ]
+   ]
+  },
+  {
+   "type": "video",
+   "dur": 4.3,
+   "xfade_in": 0.5,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Zopf flach",
+      "zur Spirale legen"
+     ],
+     "3 · AUFROLLEN"
+    ]
+   ],
+   "src_pin": "/home/user/nat-shirt/seg/spiral.mp4",
+   "core_y_pin": 0,
+   "src_yt": "/home/user/nat-shirt/segyt/spiral.mp4",
+   "core_y_yt": 138.9
+  },
+  {
+   "type": "video",
+   "dur": 4.4,
+   "xfade_in": 0.5,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Nadel durch zwei",
+      "benachbarte Windungen"
+     ],
+     "4 · NÄHEN – DER WICHTIGSTE STICH"
+    ]
+   ],
+   "src_pin": "/home/user/nat-shirt/seg/stitch.mp4",
+   "core_y_pin": 0,
+   "src_yt": "/home/user/nat-shirt/segyt/stitch.mp4",
+   "core_y_yt": 134.7
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/s1_stitch.png",
+   "box0": [
+    929,
+    1295,
+    1013
+   ],
+   "box1": [
+    930,
+    1330,
+    700
+   ],
+   "kb": 1.0,
+   "dur": 5.0,
+   "xfade_in": 0.4,
+   "draw": "stitch",
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Nadel durch zwei",
+      "benachbarte Windungen"
+     ],
+     "4 · NÄHEN – DER WICHTIGSTE STICH"
+    ]
+   ]
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/H_unterseite.png",
+   "box0": [
+    900,
+    1500,
+    1300
+   ],
+   "box1": [
+    900,
+    1500,
+    1260
+   ],
+   "dur": 3.4,
+   "xfade_in": 0.5,
+   "draw": "under",
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Ende flach auf der",
+      "Unterseite annähen"
+     ],
+     "5 · ABSCHLUSS"
+    ]
+   ]
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/I_seite.png",
+   "box0": [
+    760,
+    1344,
+    1520
+   ],
+   "box1": [
+    760,
+    1344,
+    1440
+   ],
+   "dur": 2.6,
+   "xfade_in": 0.5,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Untersetzer für Gläser"
+     ],
+     "FERTIG"
+    ]
+   ]
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/B_fertig.png",
+   "box0": [
+    760,
+    1440,
+    1520
+   ],
+   "box1": [
+    755,
+    1400,
+    1260
+   ],
+   "dur": 3.8,
+   "xfade_in": 0.6,
+   "footer": 0.4,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Speichern fürs",
+      "nächste alte Shirt."
+     ],
+     null,
+     true
+    ]
+   ],
+   "only": "pin"
+  },
+  {
+   "type": "still",
+   "src": "/home/user/nat-shirt/raw/B_fertig.png",
+   "box0": [
+    760,
+    1440,
+    1520
+   ],
+   "box1": [
+    755,
+    1400,
+    1260
+   ],
+   "dur": 3.8,
+   "xfade_in": 0.6,
+   "footer": 0.4,
+   "cards": [
+    [
+     0,
+     9,
+     [
+      "Vom alten T-Shirt",
+      "zum Untersetzer."
+     ],
+     null,
+     true
+    ]
+   ],
+   "only": "yt"
+  }
+ ]
+}
