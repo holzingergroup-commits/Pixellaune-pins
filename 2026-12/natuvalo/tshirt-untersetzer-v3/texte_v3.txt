@@ -1,0 +1,75 @@
+T-Shirt-Untersetzer – v3 · Anleitung, Pin-Text und YouTube-Text
+Marke: Natuvalo · Stand 13.12.2026 · Status: zur Prüfung, nicht eingeplant, nicht hochgeladen
+Grundlage: v2 (unverändert im selben Ordner). Neu in v3 nach Rückmeldung 13.12.: vollständiger Zuschnitt. Grafik „Vorbereitung“ (ca. 5–7,6 s: quer unter den Ärmeln abschneiden, unteren Saum abschneiden) und Grafik „Anfang und Ende“ (ca. 16–20,6 s: erster Schnitt von der Kante zum ersten Schlitz, letzter Schnitt vom letzten Schlitz zur Kante). Die Diagonalschnitt-Szene aus v2 liegt jetzt bei ca. 10–16 s. Länge 48,3 s. Fachliche Referenz für die Schrittfolge: Schneideschema Crafts Council / Craft Club „Make your own T-shirt Yarn“ (https://media.craftscouncil.org.uk/documents/Make_your_own_T_Shirt_Yarn_w._link.pdf), keine Bilder oder Texte übernommen. Keine neuen Higgsfield-Credits.
+
+FASSUNGEN
+A) Pinterest: T-Shirt-Untersetzer_v3_pinterest_1000x1500.mp4 (stumm) und T-Shirt-Untersetzer_v3-musik_pinterest_1000x1500.mp4 · 2:3 · 48,3 s · Abspann „Speichern fürs nächste alte Shirt.“ + „NATUVALO · pinterest.de/natuvalo“
+B) YouTube Shorts (Kanal Natuvalo): T-Shirt-Untersetzer_v3_youtube-shorts_1080x1920.mp4 (stumm) und T-Shirt-Untersetzer_v3-musik_youtube-shorts_1080x1920.mp4 · 9:16 · 48,3 s · Abspann nur „NATUVALO“, kein Pinterest-Verweis. 9:16 entsteht aus der vollen Quellhöhe (Hände und Schrittgrafiken bleiben vollständig im Bild); Texte liegen im oberen Bereich, nicht im unteren Viertel und nicht rechts unten (Shorts-Bedienelemente).
+
+VOLLSTÄNDIGER ZUSCHNITT (gilt für alle Fassungen und die Anleitung)
+Vorher quer unter den Ärmeln und den unteren Saum abschneiden. Am aufgeklappten Steg schneidest du zuerst schräg von der Kante zum ersten Einschnitt, dann jeweils vom Ende eines Einschnitts schräg zum versetzten Ende des nächsten und zuletzt vom letzten Einschnitt schräg zur Kante – so entsteht ein durchgehender Stoffstreifen.
+
+A) PIN-TEXT (Pinterest)
+Titel: T-Shirt-Upcycling: Glasuntersetzer flechten und nähen
+
+Beschreibung:
+Aus einem alten Jersey-Shirt wird ein Untersetzer für Gläser. Schneide das Shirt unter den Ärmeln ab und entferne den unteren Saum. Schneide den Stoff dann quer in Streifen (als Startwert etwa 2 cm breit) und lass an einer Seite einen Steg stehen. Am Steg schneidest du schräg: zuerst von der Kante zum ersten Einschnitt, dann von Einschnitt zu Einschnitt und zuletzt zurück zur Kante – so entsteht ein durchgehender Stoffstreifen. Drei gleich lange Stücke an einem Ende festklemmen und flechten. Den Zopf flach zur Spirale legen und mit Nadel und Faden jeweils zwei benachbarte Windungen zusammennähen. Zum Schluss das Ende flach auf der Unterseite annähen. Du brauchst: altes Jersey-Shirt, Stoffschere, Nadel und Faden. Gedacht für Gläser, nicht als Unterlage für heiße Töpfe. Das Video ist eine KI-Visualisierung der Arbeitsschritte.
+
+Alt-Text:
+Von oben gezeigt: ein altes salbeigrünes T-Shirt, danach an derselben Stelle ein runder geflochtener Stoffuntersetzer mit einem Wasserglas. Dann Schritt für Schritt: Saum und Ärmelteil abschneiden (Grafik), Stoff in Streifen schneiden, am Steg die Enden benachbarter Einschnitte schräg verbinden (gezeichnete Schnittlinie und Schemata für Anfang, Mitte und Ende des durchgehenden Streifens), drei Stränge flechten, den Zopf zur Spirale legen und die Windungen mit Nadel und Faden zusammennähen. KI-generierte Darstellung.
+
+Link: ohne externen Link · Werbung: nein · KI-Kennzeichnung: ja (Pinterest isAiGenerated=true)
+
+B) YOUTUBE-SHORTS-TEXT (Kanal Natuvalo)
+Titel (Vorschlag Christian): Das war mal ein T-Shirt: Glasuntersetzer selber machen
+
+Beschreibung:
+Aus einem alten Jersey-Shirt wird ein Untersetzer für Gläser – mit Schere, Nadel und Faden.
+
+So geht's:
+1. Vorbereiten: Shirt quer unter den Ärmeln abschneiden und den unteren Saum entfernen.
+2. Schneiden: Quer etwa 2 cm breite Streifen einschneiden (Startwert) und an einer Seite einen Steg stehen lassen.
+3. Durchgehender Streifen: Steg aufklappen. Erster Schnitt schräg von der Kante zum ersten Einschnitt, dann von Einschnitt zu Einschnitt, letzter Schnitt vom letzten Einschnitt schräg zur Kante.
+4. Flechten: Drei gleich lange Stücke an einem Ende festklemmen und flechten.
+5. Aufrollen und nähen: Zopf flach zur Spirale legen, mit jedem Stich zwei benachbarte Windungen verbinden.
+6. Abschluss: Das Ende flach auf der Unterseite annähen.
+
+Gedacht für Gläser, nicht für heiße Töpfe.
+Hinweis: Das Video ist eine KI-Visualisierung der Arbeitsschritte, kein Mitschnitt einer echten Bastelarbeit.
+
+#upcycling #diy #nachhaltigkeit
+
+Beim Hochladen: In YouTube Studio „Veränderte oder synthetische Inhalte“ = Ja setzen (realistisch wirkende KI-Darstellung). Kein Pinterest-Link, kein Affiliate-Link, keine Werbung.
+
+MATERIAL
+- altes T-Shirt aus Jersey (dehnbarer Baumwollstoff)
+- Stoffschere
+- Nähnadel und Faden (möglichst in Stofffarbe)
+- optional: Klammer oder Klemme zum Festhalten beim Flechten, Lineal und Kreide
+
+KURZANLEITUNG
+1. Vorbereiten: Shirt flach hinlegen. Quer direkt unter den Ärmeln abschneiden (Ärmel, Hals und Schultern fallen weg) und den unteren Saum abschneiden. Übrig bleibt ein Stoffschlauch.
+2. Schneiden: Quer etwa 2 cm breite Streifen durch beide Lagen einschneiden (Startwert), an einer Seite einen Steg stehen lassen.
+3. Durchgehender Streifen: Den Steg aufklappen. Erster Schnitt schräg von der Kante bis zum Ende des ersten Einschnitts. Danach jeweils das Ende eines Einschnitts schräg mit dem versetzten Ende des nächsten verbinden. Letzter Schnitt vom Ende des letzten Einschnitts schräg zur Kante. So entsteht ein durchgehender Stoffstreifen statt einzelner Ringe.
+4. Flechten: Drei gleich lange Stücke abschneiden, an einem Ende zusammenfassen und festklemmen. Abwechselnd den linken Strang über die Mitte legen, dann den rechten über die Mitte.
+5. Aufrollen und nähen: Zopf flach auf dem Tisch zur Spirale legen. Mit jedem Stich zwei benachbarte Windungen verbinden, Faden festziehen, dann den nächsten Stich setzen. Spirale dabei flach halten.
+6. Abschluss: Das Zopfende flach an die letzte Runde legen und auf der Unterseite festnähen. Faden vernähen.
+
+Schneideschema nachvollziehbar bei Crafts Council / Craft Club: https://media.craftscouncil.org.uk/documents/Make_your_own_T_Shirt_Yarn_w._link.pdf. Methode nachvollziehbar bei Cambridge Art Makers: https://www.cambridgemakers.org/upcycled-t-shirt-coasters/ (nur als fachliche Quelle; keine Bilder oder Texte übernommen, Anleitung in eigenen Worten).
+
+NICHT BELEGT (keine Angaben in Pin oder Short): Streifenlänge, fertiger Durchmesser, Bastelzeit, ob der Untersetzer plan liegt und ein Glas sicher steht. Es gibt keinen gebauten Prototyp. Schnittlinie, Vorbereitungs-Grafik und Streifen-Schemata sind gezeichnete Erklärgrafiken über KI-Bildmaterial.
+
+OFFEN VOR FREIGABE
+- Sichtprüfung durch Christian bzw. James; ChatGPT-Prüfung in 04 (formales PASS).
+- Hörprüfung der Musikfassungen (Ton nur gemessen).
+- STOP für Upload als vollständige Bastelanleitung bleibt bis zu einer kleinen echten Probe (Zuschnitt, Planlage, Glasstand).
+- Echt-Handy-Prüfung (Pinterest-App, YouTube-Shorts-Player mit Bedienelementen); die Shorts-Überlagerung ist nur nach üblichen Sicherheitsabständen abgeschätzt.
+- Kein Prototyp, keine echten Nahaufnahmen.
+
+DATEIEN UND PRÜFSUMMEN (SHA-256) · alle 48,3 s, H.264 2-Pass 1000 kbit/s; Musikfassungen = gleiche Videospur (bytegleich kopiert) + Musik AAC 80 kbit/s, gemessen −19,8 LUFS, nur gemessen, nicht gehört
+- Pinterest stumm: T-Shirt-Untersetzer_v3_pinterest_1000x1500.mp4 · https://drive.google.com/file/d/1KVkaxGvX_9CFdjAGsJsGEdU-i74bQZw7/view · 84f5f96ca5785540391cd133b40e1684ba3aab610ccf3c00b77cb646f3366418
+- Pinterest mit Musik: T-Shirt-Untersetzer_v3-musik_pinterest_1000x1500.mp4 · https://drive.google.com/file/d/1jsRIina5_f2LziBclMnFn_Igj6ZjjcsM/view · 9abb34d1fd070dd83736c49a5e336a3e4f803ebc10c7b3ae2c27e318f0ccf54f
+- YouTube Shorts stumm: T-Shirt-Untersetzer_v3_youtube-shorts_1080x1920.mp4 · https://drive.google.com/file/d/1SirbbPy6VoSeCpyBJV-_pcZnZz1WDfF9/view · 662aa6831b9b1f484d553bfdd89c04214be24dab77136a44b6db57ed9b037ee0
+- YouTube Shorts mit Musik: T-Shirt-Untersetzer_v3-musik_youtube-shorts_1080x1920.mp4 · https://drive.google.com/file/d/1xN6ZLaNX56F219Z48ea0fX229KHQehZj/view · c8e9eb6c05e583e440edb11ae12ef2163d8bcc6efb794f4788bf662b1e5c7cc4
+- Cover Pinterest (unverändert gültig): T-Shirt-Untersetzer_v2_cover-korrigiert_1000x1500.jpg · https://drive.google.com/file/d/1w3mYWDc9BijvLAVPYWL4fIp8aoWTqWgN/view · e66a539d9bdcb7a0f3e91bb28d5cc6fd9bfa22a48b7680b0dbc0c81a1716c793
+Musik: selbst synthetisiert (musik.py), keine Drittrechte. Quellen: pixellaune-pins Branch claude/project-thread-ij0knb, Ordner 2026-12/natuvalo/tshirt-untersetzer-v3. Credits v3: 0.
