@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;width:1000px;height:1500px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+#card{position:absolute;left:48px;right:48px;top:1020px;background:rgba(255,255,255,.93);border-radius:26px;padding:26px 32px 22px;box-shadow:0 18px 50px rgba(0,30,10,.45);color:#17301f}
+#k{font:800 18px 'Inter';letter-spacing:4px;color:#c0861a}
+#h{font:600 60px/1.02 'Fraunces';margin:6px 0 14px;color:#173a24}
+.r{display:flex;gap:14px;align-items:baseline;font:400 25px/1.32 'Inter';margin:4px 0}
+.r b{font:800 22px 'Inter';color:#2f7d3e;min-width:30px}
+#src{font:400 14px 'Inter';color:#6b7a70;margin-top:10px}
+#foot{position:absolute;left:56px;bottom:14px;font:600 16px 'Josefin Sans';letter-spacing:5px;color:rgba(255,255,255,.85);text-shadow:0 0 8px rgba(0,0,0,.7)}
+#ki{position:absolute;right:26px;bottom:14px;font:400 14px 'Inter';color:rgba(255,255,255,.8);text-shadow:0 0 8px rgba(0,0,0,.7)}
+</style></head><body><canvas id="c" width="1000" height="1500"></canvas>
+<div id="card"><div id="k">MEISEN IM WINTER HELFEN</div><div id="h">Futterzapfen selber machen</div>
+<div class="r"><b>1:1</b>Talg oder Kokosfett sanft erwärmen, gleich viel Körner unterrühren</div>
+<div class="r"><b>→</b>warm in einen Kiefernzapfen streichen, abkühlen lassen</div>
+<div class="r"><b>→</b>schattig aufhängen, gut sichtbar vom Fenster, ohne Plastiknetz</div>
+<div id="src">Rezept nach NABU (Meisenknödel), Zapfen als Träger</div></div>
+<div id="foot">NATUVALO</div><div id="ki">Bild/Video KI-generiert</div>
+<script src="lib.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+function draw(t){ctx.clearRect(0,0,W,H);
+ // sunlight glints on snow
+ _s=3;for(let k=0;k<10;k++){const x=rnd()*1000,y=rnd()*420,tk=.2+rnd()*4.5;const v=Math.exp(-Math.pow((t-tk)/.18,2));sparkle(ctx,x,y,24,v,t,'255,255,255');}
+ const b=Math.exp(-Math.pow((t-.35)/.3,2));flare(ctx,860,120,80+300*b,.1+.6*b,'255,240,200');
+ const c=document.getElementById('card');const v=fi(t,.9,.7);c.style.opacity=v;c.style.transform=`translateY(${30*(1-v)}px)`;
+ document.querySelectorAll('.r').forEach((e,i)=>{const w=fi(t,1.6+i*.45,.4);e.style.opacity=w;e.style.transform=`translateX(${-14*(1-w)}px)`;});
+ setO('src',fi(t,3.2,.5));setO('foot',1);setO('ki',1);}
+draw(4.9);
+</script></body></html>

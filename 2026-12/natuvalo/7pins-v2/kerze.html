@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;width:1000px;height:1500px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+#h{position:absolute;left:0;right:0;top:1090px;text-align:center;font:italic 500 92px/1 'Playfair Display';color:#fff;text-shadow:0 3px 26px rgba(30,0,0,.9)}
+#s{position:absolute;left:0;right:0;top:1196px;text-align:center;font:600 22px 'Josefin Sans';letter-spacing:7px;color:#ffcf9a;text-shadow:0 0 12px rgba(0,0,0,.9)}
+#z{position:absolute;left:0;right:0;top:1250px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:0 60px}
+#z span{font:500 22px 'Inter';color:#fff;background:rgba(110,14,24,.72);border:1px solid rgba(255,200,150,.45);border-radius:40px;padding:9px 18px;opacity:0}
+#tip{position:absolute;left:0;right:0;top:1372px;text-align:center;font:400 20px/1.35 'Inter';color:#f4e9e0;text-shadow:0 1px 8px rgba(0,0,0,.9)}
+#foot{position:absolute;left:40px;bottom:16px;font:600 16px 'Josefin Sans';letter-spacing:5px;color:rgba(255,255,255,.7)}
+#ki{position:absolute;right:26px;bottom:14px;font:400 14px 'Inter';color:rgba(255,255,255,.55)}
+</style></head><body><canvas id="c" width="1000" height="1500"></canvas>
+<div id="h">Schwimmkerze im Glas</div>
+<div id="s">FESTTAFEL IN 5 MINUTEN</div>
+<div id="z"><span>hohes Glas</span><span>Wasser</span><span>Cranberries</span><span>Rosmarin</span><span>Orangenscheiben</span><span>Schwimmkerze</span></div>
+<div id="tip">Bis gut 3 cm unter den Rand füllen. Kerze nie unbeaufsichtigt brennen lassen.</div>
+<div id="foot">NATUVALO</div><div id="ki">Bild/Video KI-generiert</div>
+<script src="lib.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+function draw(t){ctx.clearRect(0,0,W,H);const u=t/5;
+ let g=ctx.createLinearGradient(0,980,0,1500);g.addColorStop(0,'rgba(25,4,6,0)');g.addColorStop(.3,'rgba(25,4,6,.62)');g.addColorStop(1,'rgba(25,4,6,.9)');ctx.fillStyle=g;ctx.fillRect(0,980,W,520);
+ const fx=525+5*u,fy=245-45*u;
+ const b=Math.exp(-Math.pow((t-.45)/.32,2));
+ flare(ctx,fx,fy,90+420*b,.2+.8*b,'255,190,110');
+ // floating embers / glints rising
+ _s=11;for(let k=0;k<14;k++){const x0=300+rnd()*420,sp=40+rnd()*60,ph=rnd()*5;const y=900-((t+ph)*sp%700);const a=.6*Math.sin(clamp(((t+ph)*sp%700)/700)*Math.PI)*fi(t,.8,.8);sparkle(ctx,x0+10*Math.sin(t+k),y,10+6*rnd(),a,t,'255,200,140');}
+ setO('h',fi(t,.7,.8),18*(1-fi(t,.7,.8)));setO('s',fi(t,1.2,.6));
+ document.querySelectorAll('#z span').forEach((e,i)=>{const v=fi(t,1.6+i*.22,.4);e.style.opacity=v;e.style.transform=`translateY(${10*(1-v)}px)`;});
+ setO('tip',fi(t,3.2,.6));setO('foot',1);setO('ki',1);}
+draw(4.9);
+</script></body></html>

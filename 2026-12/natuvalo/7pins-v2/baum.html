@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;width:1000px;height:1500px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.c{position:absolute;left:0;right:0;text-align:center;color:#fff}
+#k{top:56px;font:600 21px 'Josefin Sans';letter-spacing:8px;color:#f6d58a;text-shadow:0 0 14px rgba(0,0,0,.9)}
+#h{top:100px;font:600 76px/1.04 'Fraunces';text-shadow:0 3px 24px rgba(0,20,10,.85)}
+#lw,#lc{position:absolute;font:600 24px 'Inter';color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.95);white-space:nowrap}
+#lw span,#lc span{display:block;font:500 21px 'Inter';color:#f6e2b0}
+#card{position:absolute;left:50px;right:50px;bottom:66px;padding:22px 28px;border-radius:20px;background:rgba(8,32,22,.82);border:1px solid rgba(246,213,138,.45);display:flex;gap:26px;color:#fff;font:400 21px/1.35 'Inter'}
+#card div{flex:1}#card b{display:block;font:600 34px 'Fraunces';color:#f6d58a;margin-bottom:4px}
+#foot{position:absolute;left:52px;bottom:22px;font:600 16px 'Josefin Sans';letter-spacing:5px;color:rgba(255,255,255,.75)}
+#ki{position:absolute;right:26px;bottom:20px;font:400 14px 'Inter';color:rgba(255,255,255,.6)}
+</style></head><body><canvas id="c" width="1000" height="1500"></canvas>
+<div class="c" id="k">CHRISTBAUM FRISCH HALTEN</div>
+<div class="c" id="h">Wasser immer über<br>der Schnittfläche.</div>
+<div id="lw">Wasserlinie<span>nie darunter sinken lassen</span></div>
+<div id="lc">Schnittfläche<span>frisch, gerade gesägt</span></div>
+<div id="card"><div><b>Ständer</b>fasst pro cm Stammdurch&shy;messer rund 0,4 L, insgesamt mindestens 4 L.</div><div><b>Erste Woche</b>trinkt der Baum am meisten: täglich prüfen und nachfüllen.</div></div>
+<div id="foot">NATUVALO</div><div id="ki">Bild/Video KI-generiert</div>
+<script src="lib.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+function draw(t){ctx.clearRect(0,0,W,H);const u=t/5;
+ let g=ctx.createLinearGradient(0,0,0,420);g.addColorStop(0,'rgba(4,20,12,.85)');g.addColorStop(1,'rgba(4,20,12,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,420);
+ let g2=ctx.createLinearGradient(0,1180,0,1500);g2.addColorStop(0,'rgba(4,20,12,0)');g2.addColorStop(1,'rgba(4,20,12,.7)');ctx.fillStyle=g2;ctx.fillRect(0,1180,W,320);
+ // twinkles on fairy lights top area
+ for(const [x,y,tk] of [[225,40,.3],[90,150,.6],[760,210,.9],[880,90,1.2],[400,300,.45]]){const v=Math.exp(-Math.pow((t-tk)/.25,2))*1+.25*Math.max(0,Math.sin(t*3+x));sparkle(ctx,x,y+40,24+16*v,Math.min(1,v),t,'255,220,150');}
+ const wy=925-37*u, cy=1140+52*u, x0=125-125*u, x1=875+125*u;
+ const p=eo(win(t,1.6,2.6));
+ // glowing water line
+ if(p>0){ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(255,215,130,${.9*p})`;ctx.lineWidth=5;ctx.shadowColor='rgba(255,200,100,1)';ctx.shadowBlur=22;
+  ctx.beginPath();ctx.moveTo(x0,wy);ctx.lineTo(x0+(x1-x0)*p,wy);ctx.stroke();ctx.restore();
+  sparkle(ctx,x0+(x1-x0)*p,wy,40,p<1?1:Math.max(0,1-(t-2.6)*1.5),t,'255,225,160');}
+ const q=eo(win(t,2.4,3.2));
+ if(q>0){ctx.save();ctx.strokeStyle=`rgba(255,255,255,${.85*q})`;ctx.setLineDash([8,8]);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(380+40*u,cy);ctx.lineTo(380+40*u+(330)*q,cy);ctx.stroke();ctx.restore();}
+ // arrow showing gap
+ const r=fi(t,3.0,.6);
+ if(r>0){ctx.save();ctx.strokeStyle=`rgba(246,213,138,${r})`;ctx.fillStyle=`rgba(246,213,138,${r})`;ctx.lineWidth=3;const ax=770;ctx.beginPath();ctx.moveTo(ax,wy+10);ctx.lineTo(ax,cy-10);ctx.stroke();
+  for(const [yy,d] of [[wy+6,1],[cy-6,-1]]){ctx.beginPath();ctx.moveTo(ax,yy);ctx.lineTo(ax-9,yy+16*d);ctx.lineTo(ax+9,yy+16*d);ctx.fill();}ctx.restore();}
+ const lw=document.getElementById('lw');lw.style.left='560px';lw.style.top=(wy-76)+'px';lw.style.opacity=fi(t,2.2,.5);
+ const lc=document.getElementById('lc');lc.style.top=(cy-70)+'px';lc.style.left='40px';lc.style.opacity=fi(t,2.9,.5);
+ setO('k',fi(t,.2,.6));setO('h',fi(t,.5,.8),16*(1-fi(t,.5,.8)));
+ const c=document.getElementById('card');c.style.opacity=fi(t,3.5,.6);c.style.transform=`translateY(${16*(1-fi(t,3.5,.6))}px)`;
+ setO('foot',1);setO('ki',1);}
+draw(4.9);
+</script></body></html>

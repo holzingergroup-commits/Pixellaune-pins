@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;width:1000px;height:1500px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+#k{position:absolute;left:0;right:0;top:44px;text-align:center;font:600 22px 'Josefin Sans';letter-spacing:9px;color:#ffe9c4;text-shadow:0 0 12px rgba(0,0,0,.8)}
+#h{position:absolute;left:60px;top:1188px;font:700 82px/1 'Playfair Display';color:#fff;text-shadow:0 2px 20px rgba(0,0,20,.8)}
+#s{position:absolute;left:64px;top:1286px;font:400 56px/1 'Great Vibes';color:#ffd99a;text-shadow:0 2px 16px rgba(0,0,20,.9)}
+#d{position:absolute;left:66px;top:1372px;width:560px;font:400 23px/1.35 'Inter';color:#e8ecff;text-shadow:0 1px 10px rgba(0,0,20,.9)}
+#card{position:absolute;right:46px;top:1150px;width:300px;height:300px;border-radius:22px;background:rgba(12,20,48,.78);border:1px solid rgba(255,220,160,.35);box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#foot{position:absolute;left:66px;bottom:16px;font:600 16px 'Josefin Sans';letter-spacing:5px;color:rgba(255,255,255,.7)}
+#ki{position:absolute;right:26px;bottom:14px;font:400 14px 'Inter';color:rgba(255,255,255,.55)}
+</style></head><body><canvas id="c" width="1000" height="1500"></canvas>
+<div id="k">FENSTERSTERN AUS EINEM BLATT</div>
+<div id="h">2 Schnitte.</div><div id="s">und acht Zacken leuchten</div>
+<div id="d">Quadrat 3× falten, zwei gerade Schnitte, auffalten. Mit Washi-Tape ans Fenster, Lichterkette dahinter.</div>
+<div id="card"><svg id="dg" width="300" height="300" viewBox="0 0 300 300"></svg></div>
+<div id="foot">NATUVALO</div><div id="ki">Bild/Video KI-generiert</div>
+<script src="lib.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+// diagram: wedge O(0,0) fold edge to (10,0), open edge x=10, diagonal O->(10,10); scale 20px/cm
+const S=20,ox=50,oy=250;const P=(x,y)=>[ox+x*S,oy-y*S];
+function dg(p){const A=P(5,0),T=P(10,4.14),B=P(3.54,3.54),O=P(0,0),E=P(10,0),F=P(10,10);
+ const L=(a,b)=>`${a[0]},${a[1]} ${b[0]},${b[1]}`;
+ const kept=`${O} ${A} ${T} ${B}`.replace(/,/g,',');
+ let s=`<text x="150" y="34" text-anchor="middle" font-family="Josefin Sans" font-weight="600" font-size="15" letter-spacing="3" fill="#ffd99a">GEFALTET (1/8)</text>`;
+ s+=`<polygon points="${O.join(',')} ${E.join(',')} ${F.join(',')}" fill="rgba(255,255,255,.10)" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/>`;
+ s+=`<polygon points="${O.join(',')} ${A.join(',')} ${T.join(',')} ${B.join(',')}" fill="rgba(255,236,200,${.25+.35*p})" />`;
+ const len=Math.hypot(T[0]-A[0],T[1]-A[1]);
+ s+=`<line x1="${A[0]}" y1="${A[1]}" x2="${T[0]}" y2="${T[1]}" stroke="#ff6b5a" stroke-width="4" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len*(1-clamp(p*2))}"/>`;
+ s+=`<line x1="${T[0]}" y1="${T[1]}" x2="${B[0]}" y2="${B[1]}" stroke="#ff6b5a" stroke-width="4" stroke-linecap="round" stroke-dasharray="${len}" stroke-dashoffset="${len*(1-clamp(p*2-1))}"/>`;
+ s+=`<text x="${A[0]}" y="${A[1]+22}" text-anchor="middle" font-family="Inter" font-size="15" fill="#fff">5 cm</text>`;
+ s+=`<text x="${T[0]+8}" y="${T[1]+5}" font-family="Inter" font-size="15" fill="#fff">4,1</text>`;
+ s+=`<text x="${B[0]-10}" y="${B[1]-8}" text-anchor="end" font-family="Inter" font-size="15" fill="#fff">5 cm</text>`;
+ s+=`<text x="${O[0]-4}" y="${O[1]+20}" font-family="Inter" font-size="12" fill="rgba(255,255,255,.7)">Mitte</text>`;
+ s+=`<text x="150" y="292" text-anchor="middle" font-family="Inter" font-size="13" fill="rgba(255,255,255,.75)">Blatt 20 × 20 cm</text>`;
+ document.getElementById('dg').innerHTML=s;}
+function draw(t){ctx.clearRect(0,0,W,H);
+ let gr=ctx.createLinearGradient(0,1050,0,1500);gr.addColorStop(0,'rgba(6,10,30,0)');gr.addColorStop(.35,'rgba(6,10,30,.6)');gr.addColorStop(1,'rgba(6,10,30,.85)');ctx.fillStyle=gr;ctx.fillRect(0,1050,W,450);
+ const cx=500,cy=640+20*(t/5);
+ const b=Math.exp(-Math.pow((t-.5)/.3,2));
+ flare(ctx,cx,cy,120+380*b,.25+.75*b,'255,225,170');
+ const gl=[[0.25,-0.5,1.1],[-0.3,0.35,1.4],[0.55,0.2,1.8],[-0.1,-0.75,2.3],[0.05,0.6,3.0],[-0.6,-0.1,3.6],[0.4,0.55,4.2]];
+ for(const [dx,dy,tk] of gl){const v=Math.exp(-Math.pow((t-tk)/.22,2));sparkle(ctx,cx+dx*420,cy+dy*420,30+20*v,v,t,'255,235,200');}
+ setO('k',fi(t,.2,.8));
+ setO('h',fi(t,1.0,.6),16*(1-fi(t,1.0,.6)));
+ setO('s',fi(t,1.5,.7),12*(1-fi(t,1.5,.7)));
+ setO('d',fi(t,2.0,.6));
+ const c=document.getElementById('card');c.style.opacity=fi(t,2.2,.5);c.style.transform=`translateY(${14*(1-fi(t,2.2,.5))}px)`;
+ dg(win(t,2.5,4.2));
+ setO('foot',1);setO('ki',1);
+}
+draw(4.9);
+</script></body></html>

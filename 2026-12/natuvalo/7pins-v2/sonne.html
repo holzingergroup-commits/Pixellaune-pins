@@ -1,0 +1,44 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;width:1000px;height:1500px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+.t{position:absolute;color:#fff8ee;text-shadow:0 2px 18px rgba(20,10,40,.55),0 0 40px rgba(255,170,90,.25)}
+#h1{left:70px;top:120px;font:italic 500 112px/1 'Cormorant Garamond';letter-spacing:-1px}
+#h2{left:74px;top:262px;width:640px;font:500 44px/1.18 'Cormorant Garamond'}
+.m{position:absolute;bottom:200px;width:260px;text-align:center;color:#fff;font-family:'Inter'}
+.m b{display:block;font:600 22px 'Inter';letter-spacing:3px;color:#ffd9a8;text-shadow:0 1px 10px rgba(0,0,30,.7)}
+.m span{display:block;font:500 54px/1.05 'Cormorant Garamond';text-shadow:0 2px 14px rgba(0,0,30,.8)}
+.m i{display:block;font:400 21px/1.3 'Inter';font-style:normal;color:#f1ecff;text-shadow:0 1px 10px rgba(0,0,30,.9)}
+#foot{position:absolute;left:0;right:0;bottom:46px;text-align:center;font:600 20px 'Josefin Sans';letter-spacing:7px;color:rgba(255,255,255,.85)}
+#ki{position:absolute;right:26px;bottom:18px;font:400 15px 'Inter';color:rgba(255,255,255,.6)}
+#line{position:absolute;left:90px;right:90px;bottom:345px;height:2px;background:linear-gradient(90deg,rgba(255,217,168,0),rgba(255,217,168,.9),rgba(255,217,168,0));transform-origin:left}
+</style></head><body><canvas id="c" width="1000" height="1500"></canvas>
+<div class="t" id="h1">Kürzester Tag.</div>
+<div class="t" id="h2">Und trotzdem geht die Sonne abends schon wieder später unter.</div>
+<div id="line"></div>
+<div class="m" id="m1" style="left:70px"><b>12.12.</b><span>16:14</span><i>frühester<br>Sonnenuntergang</i></div>
+<div class="m" id="m2" style="left:370px"><b>21.12.</b><span>16:16</span><i>kürzester Tag,<br>schon 2 Min. später</i></div>
+<div class="m" id="m3" style="left:670px"><b>31.1.</b><span>17:10</span><i>fast eine Stunde<br>mehr Abendlicht</i></div>
+<div id="foot">NATUVALO · KLEINE RITUALE</div><div id="ki">Bild KI-generiert · Zeiten für Kassel</div>
+<script src="lib.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+function draw(t){ctx.clearRect(0,0,W,H);
+ let gr=ctx.createLinearGradient(0,1080,0,1500);gr.addColorStop(0,'rgba(10,12,40,0)');gr.addColorStop(1,'rgba(10,12,40,.55)');ctx.fillStyle=gr;ctx.fillRect(0,1080,W,420);
+ // sun flare burst
+ const sx=596+30*(t/5),sy=1046+8*(t/5);
+ const burst=Math.exp(-Math.pow((t-.55)/.35,2));
+ flare(ctx,sx,sy,90+260*burst,.35+.65*burst);
+ // star twinkle
+ const tw=.55+.45*Math.sin(t*5.3);
+ sparkle(ctx,820+28*(t/5),250-38*(t/5),34+14*tw,.5+.5*tw*fi(t,.2,.6),t*.3,'210,225,255');
+ setO('h1',fi(t,.35,.9),18*(1-fi(t,.35,.9)));
+ setO('h2',fi(t,.9,.9),14*(1-fi(t,.9,.9)));
+ document.getElementById('line').style.opacity=fi(t,1.5,.5);document.getElementById('line').style.transform=`scaleX(${eo(win(t,1.5,2.6))})`;
+ setO('m1',fi(t,1.7,.6),12*(1-fi(t,1.7,.6)));
+ setO('m2',fi(t,2.3,.6),12*(1-fi(t,2.3,.6)));
+ setO('m3',fi(t,2.9,.6),12*(1-fi(t,2.9,.6)));
+ // shimmer travelling over mark 3
+ if(t>3.2) sparkle(ctx,800,1145,22,Math.sin(clamp((t-3.2)/1)*Math.PI),t);
+ setO('foot',fi(t,.2,.8));setO('ki',1);
+}
+draw(4.9);
+</script></body></html>
