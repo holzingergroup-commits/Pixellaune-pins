@@ -1,0 +1,68 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="k">WEIHNACHTSBAUM · FRISCH HALTEN</div>
+<h1>So viel Wasser braucht dein Christbaum-Ständer</h1>
+<svg id="s" width="1000" height="1500"></svg>
+<div class="f">NATUVALO · pinterest.de/natuvalo</div>
+<script>
+const G='#1f3a2c',R='#a3342c',W='#4f86a8',WL='rgba(120,175,205,.55)';
+let o='';
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" font-family="Inter" ${a}>${t}</text>`;
+// ---- side view: stand + trunk ----
+const cx=270, tTop=440, cutY=640, bowlTop=530, bowlBot=710;
+// bark trunk
+o+=`<defs><pattern id="bark" width="22" height="40" patternUnits="userSpaceOnUse"><rect width="22" height="40" fill="#8a5a36"/><path d="M4 0 L6 40 M14 0 L12 40" stroke="#6e4426" stroke-width="3"/></pattern>
+<clipPath id="bowl"><path d="M120 ${bowlTop} L420 ${bowlTop} L400 ${bowlBot} Q270 ${bowlBot+18} 140 ${bowlBot} Z"/></clipPath></defs>`;
+// bowl back
+o+=`<path d="M120 ${bowlTop} L420 ${bowlTop} L400 ${bowlBot} Q270 ${bowlBot+18} 140 ${bowlBot} Z" fill="#e9e2d6" stroke="#6b665e" stroke-width="4"/>`;
+// water
+o+=`<g clip-path="url(#bowl)"><rect x="100" y="${bowlTop+40}" width="340" height="220" fill="${WL}"/></g>`;
+// trunk
+o+=`<rect x="${cx-45}" y="${tTop}" width="90" height="${cutY-tTop}" fill="url(#bark)"/>`;
+// cut face (ellipse at bottom, light wood)
+o+=`<ellipse cx="${cx}" cy="${cutY}" rx="45" ry="10" fill="#e8c999" stroke="#b08550" stroke-width="2"/>`;
+o+=`<g clip-path="url(#bowl)"><rect x="100" y="${bowlTop+40}" width="340" height="220" fill="rgba(120,175,205,.35)"/></g>`;
+// water surface line over trunk
+o+=`<path d="M124 ${bowlTop+40} L416 ${bowlTop+40}" stroke="${W}" stroke-width="3"/>`;
+// screws
+o+=`<path d="M120 ${bowlTop+60} L${cx-45} ${bowlTop+60} M420 ${bowlTop+60} L${cx+45} ${bowlTop+60}" stroke="#6b665e" stroke-width="6"/>`;
+// branches stub above
+[[250,120,330],[320,160,400],[390,195,480]].forEach(([y0,hw,y1],i)=>{o+=`<path d="M${cx} ${y0} L${cx+hw} ${y1} Q${cx} ${y1-18} ${cx-hw} ${y1} Z" fill="${['#3f6b4a','#35603f','#2c5236'][i]}"/>`;});
+// labels
+o+=`<path d="M${cx+60} ${bowlTop+40} L470 ${bowlTop+60}" stroke="${G}" stroke-width="2.5"/><circle cx="${cx+60}" cy="${bowlTop+40}" r="5" fill="${G}"/>`;
+o+=T(478,bowlTop+58,'Wasser immer',`font-size="26" font-weight="700" fill="${G}"`)+T(478,bowlTop+88,'über der Schnittfläche',`font-size="26" font-weight="700" fill="${G}"`);
+o+=`<path d="M${cx+48} ${cutY} L470 ${cutY+48}" stroke="${G}" stroke-width="2.5"/><circle cx="${cx+48}" cy="${cutY}" r="5" fill="${G}"/>`;
+o+=T(478,cutY+48,'frische Scheibe gerade',`font-size="26" fill="#2a2a26"`)+T(478,cutY+78,'absägen (0,5–2,5 cm)',`font-size="26" fill="#2a2a26"`);
+// diameter measurement on trunk
+o+=`<path d="M${cx-45} ${tTop+50} L${cx+45} ${tTop+50}" stroke="${R}" stroke-width="4"/><path d="M${cx-45} ${tTop+38} v24 M${cx+45} ${tTop+38} v24" stroke="${R}" stroke-width="4"/>`;
+o+=`<path d="M${cx+50} ${tTop+50} L470 ${tTop+50}" stroke="${R}" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+o+=T(478,tTop+44,'Stammdicke messen',`font-size="28" font-weight="700" fill="${R}"`)+T(478,tTop+76,'(Durchmesser am Fuß)',`font-size="24" fill="#4a4a44"`);
+// ---- table ----
+const ty=790;
+o+=`<rect x="60" y="${ty}" width="880" height="330" rx="20" fill="#fcf8f3" stroke="#d9cdbd" stroke-width="2"/>`;
+o+=T(100,ty+56,'Stamm Ø',`font-size="26" font-weight="700" fill="#4a4a44"`)+T(100,ty+90,'',``);
+o+=T(100,ty+150,'Wasser im',`font-size="26" font-weight="700" fill="#4a4a44"`)+T(100,ty+182,'Ständer',`font-size="26" font-weight="700" fill="#4a4a44"`);
+const rows=[[6,'2,2'],[8,'3,0'],[10,'3,7'],[12,'4,5']];
+rows.forEach(([d,l],i)=>{const x=330+i*160;
+  o+=`<circle cx="${x}" cy="${ty+50}" r="${d*2.6}" fill="#e8c999" stroke="#8a5a36" stroke-width="4"/>`;
+  o+=T(x,ty+50+12*2.6+34,d+' cm',`text-anchor="middle" font-size="24" fill="#4a4a44"`);
+  o+=T(x,ty+190,l,`text-anchor="middle" font-size="52" font-weight="700" fill="${G}"`)+T(x,ty+222,'Liter',`text-anchor="middle" font-size="22" fill="#4a4a44"`);
+});
+o+=`<line x1="90" y1="${ty+248}" x2="910" y2="${ty+248}" stroke="#e2d8c8" stroke-width="2"/>`;
+o+=T(500,ty+286,'Faustregel: pro cm Stammdicke rund 0,4 Liter.',`text-anchor="middle" font-size="27" font-weight="700" fill="#2a2a26"`);
+o+=T(500,ty+316,'Bis zu so viel zieht ein frischer Baum anfangs am Tag: täglich nachfüllen.',`text-anchor="middle" font-size="22" fill="#4a4a44"`);
+// ---- not needed ----
+const ny=1170;
+o+=T(60,ny,'BRAUCHT ES NICHT',`font-size="22" font-weight="700" letter-spacing="4" fill="${R}"`);
+const items=[['schräg oder','V-Schnitt','cut'],['Loch in','den Stamm','drill'],['Zucker oder','Aspirin','add']];
+items.forEach(([a,b,k],i)=>{const x=60+i*300, y=ny+24;
+  o+=`<rect x="${x}" y="${y}" width="280" height="150" rx="16" fill="#fcf8f3" stroke="#d9cdbd" stroke-width="2"/>`;
+  const ix=x+62, iy=y+75;
+  if(k==='cut'){o+=`<path d="M${ix-22} ${iy-50} L${ix-22} ${iy+20} L${ix+22} ${iy+40} L${ix+22} ${iy-50}" fill="#8a5a36"/>`;}
+  if(k==='drill'){o+=`<rect x="${ix-22}" y="${iy-50}" width="44" height="90" fill="#8a5a36"/><circle cx="${ix}" cy="${iy+10}" r="9" fill="#3b2614"/>`;}
+  if(k==='add'){o+=`<path d="M${ix-24} ${iy-40} h48 l-6 80 h-36 z" fill="${WL}" stroke="${W}" stroke-width="3"/><circle cx="${ix-6}" cy="${iy+10}" r="7" fill="#fff" stroke="#999"/><circle cx="${ix+8}" cy="${iy-8}" r="6" fill="#fff" stroke="#999"/>`;}
+  o+=`<path d="M${ix-36} ${iy-46} L${ix+36} ${iy+46} M${ix+36} ${iy-46} L${ix-36} ${iy+46}" stroke="${R}" stroke-width="7" stroke-linecap="round"/>`;
+  o+=T(x+112,y+66,a,`font-size="24" font-weight="700" fill="#2a2a26"`)+T(x+112,y+98,b,`font-size="24" font-weight="700" fill="#2a2a26"`);
+});
+o+=T(500,1396,'Klares Wasser reicht. Quellen: Penn State Extension, Michigan State Univ. Extension',`text-anchor="middle" font-size="19" fill="#6b665e"`);
+document.getElementById('s').innerHTML=o;
+</script></body></html>

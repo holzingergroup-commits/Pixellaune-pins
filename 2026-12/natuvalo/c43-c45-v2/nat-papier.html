@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="k">GESCHENKE EINPACKEN</div>
+<h1>Geschenkpapier zuschneiden: So viel brauchst du wirklich</h1>
+<svg id="s" width="1000" height="1500"></svg>
+<div class="f">NATUVALO · pinterest.de/natuvalo</div>
+<script>
+const G='#1f3a2c',R='#a3342c';let o='';
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" font-family="Inter" ${a}>${t}</text>`;
+const L=30,B=20,H=10,U=3, k=12.2, px=70, py=300;
+const PW=L+H, PH=2*(B+H)+U; // 40 x 63
+const X=v=>px+v*k, Y=v=>py+v*k;
+// paper with subtle pattern
+o+=`<defs><pattern id="pp" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#d9bd94"/><circle cx="10" cy="10" r="2.2" fill="#c4a272"/><circle cx="30" cy="30" r="2.2" fill="#c4a272"/></pattern>
+<pattern id="hat" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="12" height="12" fill="none"/><line x1="0" y1="0" x2="0" y2="12" stroke="rgba(163,52,44,.35)" stroke-width="5"/></pattern></defs>`;
+o+=`<rect x="${X(0)}" y="${Y(0)}" width="${PW*k}" height="${PH*k}" fill="url(#pp)" stroke="#93703f" stroke-width="3"/>`;
+// end flaps hatched
+o+=`<rect x="${X(0)}" y="${Y(0)}" width="${H/2*k}" height="${(PH-U)*k}" fill="url(#hat)"/><rect x="${X(H/2+L)}" y="${Y(0)}" width="${H/2*k}" height="${(PH-U)*k}" fill="url(#hat)"/>`;
+// faces
+const rows=[['Seite',H],['Boden',B],['Seite',H],['Deckel',B]];let yy=0;
+rows.forEach(([n,h])=>{o+=`<rect x="${X(H/2)}" y="${Y(yy)}" width="${L*k}" height="${h*k}" fill="rgba(252,248,243,.55)" stroke="${G}" stroke-width="3" stroke-dasharray="12 8"/>`;
+ o+=T(X(H/2+L/2),Y(yy+h/2)+10,n,`text-anchor="middle" font-size="${h>=B?34:28}" font-weight="700" fill="${G}"`);yy+=h;});
+// overlap
+o+=`<rect x="${X(0)}" y="${Y(yy)}" width="${PW*k}" height="${U*k}" fill="rgba(31,58,44,.22)"/>`;
+o+=T(X(PW/2),Y(yy+U/2)+8,'+ 3 cm Überlappung',`text-anchor="middle" font-size="22" font-weight="700" fill="${G}"`);
+// flap labels (rotated)
+o+=`<text transform="translate(${X(H/4)+8},${Y(31.5)}) rotate(-90)" text-anchor="middle" font-family="Inter" font-size="22" font-weight="700" fill="${R}">½ Höhe = 5 cm</text>`;
+o+=`<text transform="translate(${X(PW-H/4)+8},${Y(31.5)}) rotate(-90)" text-anchor="middle" font-family="Inter" font-size="22" font-weight="700" fill="${R}">½ Höhe = 5 cm</text>`;
+// dimension lines
+const dy=Y(PH)+34;o+=`<path d="M${X(0)} ${dy} H${X(PW)} M${X(0)} ${dy-10} v20 M${X(PW)} ${dy-10} v20" stroke="#2a2a26" stroke-width="2.5"/>`;
+o+=T(X(PW/2),dy+38,'40 cm',`text-anchor="middle" font-size="30" font-weight="700" fill="#2a2a26"`);
+const dx=X(PW)+30;o+=`<path d="M${dx} ${Y(0)} V${Y(PH)} M${dx-10} ${Y(0)} h20 M${dx-10} ${Y(PH)} h20" stroke="#2a2a26" stroke-width="2.5"/>`;
+o+=`<text transform="translate(${dx+40},${Y(PH/2)}) rotate(-90)" text-anchor="middle" font-family="Inter" font-size="30" font-weight="700" fill="#2a2a26">63 cm</text>`;
+// box iso at right top
+const bx=800,by=380,s=4.2,ang=Math.PI/6;const iso=(x,y,z)=>[bx+(x-y)*Math.cos(ang)*s, by+(x+y)*Math.sin(ang)*s - z*s];
+const P=(a)=>a.map(p=>iso(...p).join(',')).join(' ');
+o+=`<polygon points="${P([[0,0,H],[L,0,H],[L,B,H],[0,B,H]])}" fill="#e8c999" stroke="#8a5a36" stroke-width="3"/>`;
+o+=`<polygon points="${P([[0,B,0],[L,B,0],[L,B,H],[0,B,H]])}" fill="#d4b07c" stroke="#8a5a36" stroke-width="3"/>`;
+o+=`<polygon points="${P([[L,0,0],[L,B,0],[L,B,H],[L,0,H]])}" fill="#c49e6a" stroke="#8a5a36" stroke-width="3"/>`;
+let [a1,a2]=[iso(0,B,0),iso(L,B,0)];o+=T((a1[0]+a2[0])/2-26,(a1[1]+a2[1])/2+42,'L 30',`font-size="24" font-weight="700" fill="#2a2a26"`);
+[a1,a2]=[iso(L,0,0),iso(L,B,0)];o+=T((a1[0]+a2[0])/2+18,(a1[1]+a2[1])/2+36,'B 20',`font-size="24" font-weight="700" fill="#2a2a26"`);
+a1=iso(L,0,H/2);o+=T(a1[0]+12,a1[1],'H 10',`font-size="24" font-weight="700" fill="#2a2a26"`);
+o+=T(800,565,'Beispiel-Box in cm',`text-anchor="middle" font-size="20" fill="#6b665e"`);
+// formula cards
+const fc=(y,big,small,res)=>{o+=`<rect x="680" y="${y}" width="270" height="170" rx="16" fill="#fcf8f3" stroke="#d9cdbd" stroke-width="2"/>`;
+ o+=T(700,y+40,big,`font-size="22" font-weight="700" fill="${R}" letter-spacing="2"`)+T(700,y+80,small,`font-size="25" font-weight="700" fill="#2a2a26"`)+T(700,y+140,res,`font-size="44" font-weight="700" fill="${G}"`);};
+fc(620,'RUNDHERUM','2 × (B + H) + 3','= 63 cm');
+fc(820,'LÄNGE','L + H','= 40 cm');
+o+=T(700,1040,'Die Enden brauchen',`font-size="22" fill="#4a4a44"`)+T(700,1068,'je eine halbe Höhe,',`font-size="22" fill="#4a4a44"`)+T(700,1096,'damit sie sich in der',`font-size="22" fill="#4a4a44"`)+T(700,1124,'Mitte treffen.',`font-size="22" fill="#4a4a44"`);
+// bottom line
+o+=`<rect x="60" y="1220" width="880" height="150" rx="18" fill="#fcf8f3" stroke="#d9cdbd" stroke-width="2"/>`;
+o+=T(500,1276,'Box mit Maßband messen, Zahlen einsetzen, fertig.',`text-anchor="middle" font-size="30" font-weight="700" fill="${G}"`);
+o+=T(500,1322,'Ein Schuhkarton 33 × 20 × 12 cm braucht 67 × 45 cm.',`text-anchor="middle" font-size="25" fill="#2a2a26"`);
+document.getElementById('s').innerHTML=o;
+</script></body></html>

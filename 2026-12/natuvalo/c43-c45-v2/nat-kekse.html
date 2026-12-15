@@ -1,0 +1,53 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="common.css"></head><body>
+<div class="k">PLÄTZCHEN · RICHTIG LAGERN</div>
+<h1>Knusprig und saftig nie in eine Dose</h1>
+<svg id="s" width="1000" height="1500"></svg>
+<div class="f">NATUVALO · pinterest.de/natuvalo</div>
+<script>
+const G='#1f3a2c',R='#a3342c',W='#4f86a8';let o='';
+const T=(x,y,t,a='')=>`<text x="${x}" y="${y}" font-family="Inter" ${a}>${t}</text>`;
+o+=`<defs><marker id="ar" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" refX="12" refY="8" orient="auto"><path d="M0 2 L14 8 L0 14 z" fill="${W}"/></marker></defs>`;
+// cookie painters
+const butter=(x,y,r=30)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#ecc98a" stroke="#c99a52" stroke-width="3"/><circle cx="${x}" cy="${y}" r="${r*.55}" fill="none" stroke="#d9b06a" stroke-width="2"/>`;
+const kipferl=(x,y,s=1,rot=0)=>`<path transform="translate(${x},${y}) rotate(${rot}) scale(${s})" d="M-34 6 Q0 -34 34 6 Q22 -10 0 -12 Q-22 -10 -34 6 Z" fill="#f2dfb8" stroke="#d8bf8c" stroke-width="2.5"/>`;
+const speku=(x,y,rot=0)=>`<g transform="translate(${x},${y}) rotate(${rot})"><rect x="-30" y="-20" width="60" height="40" rx="4" fill="#b9773d" stroke="#8d5528" stroke-width="2.5"/><path d="M-20 -8 h40 M-20 0 h40 M-20 8 h40" stroke="#9a602e" stroke-width="2"/></g>`;
+const leb=(x,y,r=38)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#7a4520" stroke="#5c3215" stroke-width="3"/><g fill="#f3e6cc">${[0,72,144,216,288].map(a=>`<ellipse cx="${x+r*.55*Math.cos(a*Math.PI/180)}" cy="${y+r*.55*Math.sin(a*Math.PI/180)}" rx="6" ry="3.5" transform="rotate(${a} ${x+r*.55*Math.cos(a*Math.PI/180)} ${y+r*.55*Math.sin(a*Math.PI/180)})"/>`).join('')}<circle cx="${x}" cy="${y}" r="6"/></g>`;
+const herz=(x,y,s=1)=>`<path transform="translate(${x},${y}) scale(${s})" d="M0 22 C -40 -6, -22 -34, 0 -14 C 22 -34, 40 -6, 0 22 Z" fill="#8b4a24" stroke="#5c3215" stroke-width="2.5"/>`;
+const apple=(x,y)=>`<rect x="${x-40}" y="${y-24}" width="80" height="48" rx="6" fill="#fff" stroke="#d9cdbd" stroke-width="2"/><path d="M${x-26} ${y+10} Q${x} ${y-34} ${x+26} ${y+10} Z" fill="#f6efd5" stroke="#b5322b" stroke-width="5"/><circle cx="${x}" cy="${y-2}" r="3" fill="#5c3215"/>`;
+const tin=(cx,cy,r,col)=>`<circle cx="${cx}" cy="${cy+8}" r="${r}" fill="rgba(60,40,20,.12)"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" stroke="#7d8a8f" stroke-width="6"/><circle cx="${cx}" cy="${cy}" r="${r-14}" fill="#f4efe6" stroke="#b9c1c4" stroke-width="2"/>`;
+// --- wrong: mixed tin ---
+o+=`<rect x="60" y="260" width="880" height="300" rx="20" fill="#fcf8f3" stroke="#d9cdbd" stroke-width="2"/>`;
+o+=T(90,305,'SO NICHT',`font-size="22" font-weight="700" letter-spacing="4" fill="${R}"`);
+o+=tin(250,430,108,'#c9d1d3');
+o+=leb(200,400,34)+leb(205,470,30)+speku(300,395,-12)+speku(300,468,10);
+o+=`<path d="M236 418 C 252 410, 258 410, 270 416" stroke="${W}" stroke-width="4" fill="none" marker-end="url(#ar)"/>`;
+o+=`<path d="M238 450 C 252 444, 258 444, 270 452" stroke="${W}" stroke-width="4" fill="none" marker-end="url(#ar)"/>`;
+o+=T(410,380,'Lebkuchen gibt Feuchtigkeit ab,',`font-size="27" font-weight="700" fill="#2a2a26"`);
+o+=T(410,416,'Spekulatius nimmt sie auf:',`font-size="27" font-weight="700" fill="#2a2a26"`);
+o+=T(410,456,'der eine wird hart, der andere weich.',`font-size="25" fill="#4a4a44"`);
+o+=`<path d="M120 300 m0 0" />`;
+// --- right way: two tins ---
+o+=T(60,630,'SO BLEIBEN SIE, WIE SIE SOLLEN',`font-size="22" font-weight="700" letter-spacing="4" fill="${G}"`);
+// tin A
+o+=tin(270,862,180,'#c9d1d3');
+o+=butter(200,780)+butter(275,760)+butter(350,800)+kipferl(215,870,1.05,-10)+kipferl(330,880,1.05,15)+speku(270,950,-4)+butter(175,940,26)+speku(370,950,8);
+o+=T(270,1080,'Knusprig',`text-anchor="middle" font-size="34" font-weight="700" fill="${G}"`);
+o+=T(270,1114,'Butterplätzchen, Kipferl, Spekulatius',`text-anchor="middle" font-size="22" fill="#4a4a44"`);
+o+=T(270,1150,'ca. 4 Wochen',`text-anchor="middle" font-size="26" font-weight="700" fill="#2a2a26"`);
+// tin B
+o+=tin(730,862,180,'#c9d1d3');
+o+=leb(650,790)+leb(745,770)+herz(815,840,1.15)+leb(670,890,34)+herz(760,915,1.1)+apple(740,850-2+0);
+o+=T(730,1080,'Saftig',`text-anchor="middle" font-size="34" font-weight="700" fill="${G}"`);
+o+=T(730,1114,'Lebkuchen, Honigkuchen, Stollen',`text-anchor="middle" font-size="22" fill="#4a4a44"`);
+o+=T(730,1150,'ca. 2 Monate',`text-anchor="middle" font-size="26" font-weight="700" fill="#2a2a26"`);
+// apple label
+o+=`<path d="M820 682 L760 828" stroke="${R}" stroke-width="2.5"/>`;
+o+=T(940,648,'Apfelstück auf Papier,',`text-anchor="end" font-size="22" font-weight="700" fill="${R}"`)+T(940,674,'berührt nichts',`text-anchor="end" font-size="22" font-weight="700" fill="${R}"`);
+// bottom card
+o+=`<rect x="60" y="1200" width="880" height="200" rx="18" fill="#fcf8f3" stroke="#d9cdbd" stroke-width="2"/>`;
+o+=T(500,1250,'Blechdose, kühl und dunkel. Saftiges vorher einen Tag',`text-anchor="middle" font-size="25" font-weight="700" fill="#2a2a26"`);
+o+=T(500,1284,'offen stehen lassen. Apfel darf nichts berühren und',`text-anchor="middle" font-size="25" font-weight="700" fill="#2a2a26"`);
+o+=T(500,1318,'kommt nach 2–3 Tagen raus.',`text-anchor="middle" font-size="25" font-weight="700" fill="#2a2a26"`);
+o+=T(500,1366,'Haltbarkeit ca., Quellen: Öko-Test, ZDFheute (Konditorin, Bäcker)',`text-anchor="middle" font-size="19" fill="#6b665e"`);
+document.getElementById('s').innerHTML=o;
+</script></body></html>

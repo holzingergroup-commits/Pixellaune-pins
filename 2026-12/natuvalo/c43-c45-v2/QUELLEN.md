@@ -32,3 +32,31 @@ Alte Entwürfe C42–C48 bleiben gesperrt und unverändert. Nichts in Metricool,
 ## Rendern
 `node shot.js <abs. Pfad c45-weihnachtstisch.html> out.png` · `node frames.js <abs. Pfad c43-leporello.html> frames/ 10 30` dann
 `ffmpeg -framerate 30 -i frames/f%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 -preset slow -movflags +faststart -an out.mp4`
+
+---
+
+# Fünf weitere neue Pins (Auftrag 7 neue Pins, 15.12.2026)
+
+Alle Entwürfe, nicht in Metricool, nicht eingeplant. Prüfbefund und Texte je Pin in Natuvalo 02 Plan, Zeilen 68–72.
+
+| Pin | Quelle (HTML) | Bild | SHA-256 | 02-Zeile |
+|---|---|---|---|---|
+| NAT-BAUM v1 | nat-baum.html | NAT-BAUM-v1_christbaum-wasser_1000x1500.jpg | 91c788c1d4ef17f412226676145dae841871282526dd5c8e7d070c8f25755304 | 68 |
+| NAT-PAPIER v1 | nat-papier.html | NAT-PAPIER-v1_geschenkpapier-zuschneiden_1000x1500.jpg | 1d2ea8681d25b2f6299dbeb40011e22e82b7a87da378e9e2cb3a3a32f03539c6 | 69 |
+| NAT-SONNE v1 | nat-sonne.html (+ sun.json, bg_sonnenwende.png) | NAT-SONNE-v1_kuerzester-tag_1000x1500.jpg | 938516c7d76f51afdbbaa08f4df24f53a16fd4ad2b48f5771c2476123eafd1cc | 70 |
+| NAT-STERN v1 | nat-stern.html (+ stern_sim.py) | NAT-STERN-v1_papierstern-falten-schneiden_1000x1500.jpg | 7d8f93c2ff4f8ed4505283308f21f0fac6270e126774dfc527c3068f1e5bf8c5 | 71 |
+| NAT-KEKSE v1 | nat-kekse.html | NAT-KEKSE-v1_plaetzchen-lagern_1000x1500.jpg | aef45e09995f10b6c233b883034ce3d41cfb7ff2e4a8564384f0965304714376 | 72 |
+
+## Rechte und KI
+- BAUM, PAPIER, STERN, KEKSE: eigene programmatische Grafiken, keine Fotos, keine KI, 0 Credits.
+- SONNE: Hintergrund KI-generiert (Higgsfield gpt_image_2_6, Job 42093cb4-c3c0-4730-96f3-0fa2d0a5c422, Original-SHA-256 8acdb58599519d3e49e78e6b61f7066df6a2889d0eb8bb1b214b70ba9a861599, Datei bg_sonnenwende.png), 2 Credits (1 Variante verworfen: c6c3eb2a-d032-4369-99a1-e0448a9a30ba). Hinweis „Hintergrund: KI-Bild“ im Motiv; Pinterest isAiGenerated=true. Diagramm eigene Grafik.
+
+## Fachquellen und Herleitungen
+- BAUM: Penn State Extension https://extension.psu.edu/caring-for-your-cut-christmas-tree · MSU Extension https://canr.msu.edu/news/water_is_the_essential_ingredient_in_keeping_your_farm_grown_christmas_tree. 1 Quart (0,946 L) je Zoll (2,54 cm) = 0,37 L/cm → 6/8/10/12 cm = 2,2/3,0/3,7/4,5 L.
+- PAPIER: eigene Geometrie. Umfang 2 × (B + H) + 3 cm Überlappung (Erfahrungswert), Länge L + H (je Ende H/2).
+- SONNE: `python3 sun_calc.py` (astral 3.2, NOAA) erzeugt sun.json für Kassel 51,3127 N 9,4797 E; reproduziert byte-gleich.
+- STERN: `python3 stern_sim.py` faltet ein 20 × 20-Quadrat dreimal, schneidet laut Markierung (5 cm Faltkante, 5 cm Diagonale, Spitze 4,1 cm = tan 22,5° × 10 cm) und prüft per Punkt-in-Polygon: 8 Spitzen bei 22,5° + k · 45°.
+- KEKSE: Öko-Test https://www.oekotest.de/essen-trinken/Weihnachtsplaetzchen-lagern-Wie-Sie-Butterplaetzchen-Lebkuchen-Co-am-besten-aufbewahren_13373_1.html · ZDFheute https://www.zdfheute.de/ratgeber/plaetzchen-aufbewahren-weihnachten-weihnachtsplaetzchen-100.html (Abruf 15.12.2026). Haltbarkeiten als „ca.“.
+- Verworfen: Orangenscheiben trocknen (Quellen zu dünn, Ergebnis nicht belegbar).
+
+Rendern: `node shot.js <abs. Pfad nat-xxx.html> out.jpg` (common.css + fonts/ im selben Ordner).
