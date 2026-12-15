@@ -1,0 +1,117 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'DM Serif Display';src:url(fonts/DMSerifDisplay-Regular-latin.woff2) format('woff2')}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1000px;height:1500px;background:#f4ede4;font-family:Inter,sans-serif;position:relative;overflow:hidden;color:#2a2a26}
+.k{position:absolute;left:60px;top:52px;color:#a3342c;font-weight:700;letter-spacing:.28em;font-size:22px}
+h1{position:absolute;left:60px;right:60px;top:88px;font-family:'DM Serif Display',serif;font-weight:400;color:#1f3a2c;font-size:66px;line-height:1.02}
+svg{position:absolute;left:0;top:0}
+.f{position:absolute;bottom:24px;width:100%;text-align:center;color:#6b665e;font-size:20px;letter-spacing:.12em}
+</style></head><body>
+<div class="k">WEIHNACHTSTISCH · WENIG PLATZ</div>
+<h1>Kleiner Tisch: So passt die Platte in die Mitte</h1>
+<svg id="s" width="1000" height="1500"></svg>
+<div class="f">NATUVALO · pinterest.de/natuvalo</div>
+<script>
+const NS='http://www.w3.org/2000/svg';
+let out='';
+function E(t,a,inner=''){let s='<'+t;for(const k in a)s+=` ${k}="${a[k]}"`;return s+'>'+inner+'</'+t+'>';}
+// table plan in cm -> px
+function plan(ox,oy,sc,st){
+ const X=x=>ox+x*sc, Y=y=>oy+y*sc, S=v=>v*sc;
+ let g='';
+ // table
+ g+=E('rect',{x:X(0),y:Y(0),width:S(160),height:S(90),rx:S(2),fill:'#e9dbc4',stroke:'#b89f7c','stroke-width':3});
+ const D = st==='vor'?40:30;
+ // middle strip highlight
+ g+=E('rect',{x:X(0),y:Y(D),width:S(160),height:S(90-2*D),fill: st==='vor'?'rgba(163,52,44,.10)':'rgba(31,58,44,.10)'});
+ g+=E('line',{x1:X(0),y1:Y(D),x2:X(160),y2:Y(D),stroke:st==='vor'?'#a3342c':'#1f3a2c','stroke-width':2,'stroke-dasharray':'8 6'});
+ g+=E('line',{x1:X(0),y1:Y(90-D),x2:X(160),y2:Y(90-D),stroke:st==='vor'?'#a3342c':'#1f3a2c','stroke-width':2,'stroke-dasharray':'8 6'});
+ // settings: centers x=50,110 ; top (rot 180) & bottom
+ for(const cx of [50,110]) for(const side of ['oben','unten']){
+   // local coords: u across (-30..30), v depth from edge (0..D). bottom: y=90-v ; top: y=v, mirrored u
+   const P=(u,v)=> side==='unten'? [X(cx+u),Y(90-v)] : [X(cx-u),Y(v)];
+   const circ=(u,v,r,a)=>{const [x,y]=P(u,v);return E('circle',Object.assign({cx:x,cy:y,r:S(r)},a));};
+   const rr=(u,v,w,h,a)=>{const [x1,y1]=P(u-w/2,v-h/2),[x2,y2]=P(u+w/2,v+h/2);return E('rect',Object.assign({x:Math.min(x1,x2),y:Math.min(y1,y2),width:Math.abs(x2-x1),height:Math.abs(y2-y1),rx:S(.8)},a));};
+   // setting area outline
+   g+=rr(0,D/2,60,D,{fill:'none',stroke:'rgba(120,100,70,.35)','stroke-width':1.5,'stroke-dasharray':'3 5'});
+   g+=circ(0,15.5,13.5,{fill:'#fdfbf7',stroke:'#c9c1b3','stroke-width':2});
+   g+=circ(0,15.5,9.5,{fill:'none',stroke:'#e2dccf','stroke-width':1.5});
+   g+=rr(-17,15,1.6,20,{fill:'#9a958c'}); // fork
+   g+=rr(17,15,1.6,21,{fill:'#9a958c'}); // knife
+   if(st==='vor'){
+     g+=circ(18,35,4,{fill:'#d7e8ee',stroke:'#8fb3c0','stroke-width':2});     // glass above right
+     g+=circ(-17,34,6,{fill:'#fdfbf7',stroke:'#c9c1b3','stroke-width':2});   // bread plate
+     g+=rr(0,31,16,1.4,{fill:'#9a958c'}); // dessert spoon
+   } else {
+     g+=circ(24.5,12,4,{fill:'#d7e8ee',stroke:'#8fb3c0','stroke-width':2});   // glass beside knife
+   }
+ }
+ if(st==='vor'){
+   // wreath in the middle
+   g+=E('circle',{cx:X(80),cy:Y(45),r:S(15),fill:'none',stroke:'#3f6b4a','stroke-width':S(6)});
+   for(const a of [0,90,180,270]){const r=a*Math.PI/180;g+=E('circle',{cx:X(80+11.5*Math.cos(r+.6)),cy:Y(45+11.5*Math.sin(r+.6)),r:S(2.6),fill:'#c8a24a',stroke:'#8a6d2b','stroke-width':1.5});}
+   // bread basket + carafe in middle
+   g+=E('rect',{x:X(118),y:Y(41),width:S(20),height:S(10),rx:S(3),fill:'#c79a5f',stroke:'#93703f','stroke-width':2});
+   g+=E('circle',{cx:X(30),cy:Y(46),r:S(5),fill:'#d7e8ee',stroke:'#8fb3c0','stroke-width':2});
+ } else {
+   // platter lengthwise
+   g+=E('ellipse',{cx:X(80),cy:Y(45),rx:S(17.5),ry:S(12.5),fill:'#fdfbf7',stroke:'#c9c1b3','stroke-width':2.5});
+   g+=E('ellipse',{cx:X(80),cy:Y(45),rx:S(12),ry:S(7.5),fill:'#a8673a'});
+   for(const [x,c,cc] of [[45,'#6b2f5a','#4b1f3f'],[115,'#e7d3a4','#b89a5c']]){
+     g+=E('circle',{cx:X(x),cy:Y(45),r:S(9),fill:'#fdfbf7',stroke:'#c9c1b3','stroke-width':2.5});
+     g+=E('circle',{cx:X(x),cy:Y(45),r:S(6.5),fill:c,stroke:cc,'stroke-width':1});
+   }
+   // deco at ends: branch + tealights at left end, candle at right end
+   g+=E('path',{d:`M${X(10)} ${Y(14)} L${X(10)} ${Y(76)}`,stroke:'#3f6b4a','stroke-width':S(1),fill:'none'});
+   for(let i=0;i<9;i++){const y=16+i*7;g+=E('path',{d:`M${X(10)} ${Y(y)} l${S(-5)} ${S(4)} M${X(10)} ${Y(y)} l${S(5)} ${S(4)}`,stroke:'#3f6b4a','stroke-width':S(1.2),fill:'none','stroke-linecap':'round'});}
+   for(const y of [30,45,60]) g+=E('circle',{cx:X(150),cy:Y(y),r:S(3),fill:'#f6f0e2',stroke:'#c8a24a','stroke-width':2});
+ }
+ return g;
+}
+function dimV(x,y1,y2,label,col,fs){
+ let g=E('line',{x1:x,y1:y1+3,x2:x,y2:y2-3,stroke:col,'stroke-width':2});
+ g+=E('line',{x1:x-8,y1:y1,x2:x+8,y2:y1,stroke:col,'stroke-width':2})+E('line',{x1:x-8,y1:y2,x2:x+8,y2:y2,stroke:col,'stroke-width':2});
+ g+=E('text',{x:x+14,y:(y1+y2)/2+fs*0.36,fill:col,'font-size':fs,'font-weight':700,'font-family':'Inter'},label);
+ return g;
+}
+function T(x,y,txt,a={}){return E('text',Object.assign({x,y,'font-family':'Inter','font-size':26,fill:'#2a2a26'},a),txt);}
+function lead(x1,y1,x2,y2){return E('path',{d:`M${x1} ${y1} L${x2} ${y2}`,stroke:'#1f3a2c','stroke-width':2.5,fill:'none'})+E('circle',{cx:x2,cy:y2,r:5,fill:'#1f3a2c'});}
+
+// ---- VORHER ----
+const sb=3.3, bx=60, by=318;
+out+=T(bx,by-20,'VORHER',{fill:'#a3342c','font-weight':700,'font-size':24,'letter-spacing':'4'});
+out+=plan(bx,by,sb,'vor');
+out+=dimV(bx+160*sb+22,by,by+40*sb,'40',  '#6b665e',22);
+out+=dimV(bx+160*sb+22,by+40*sb,by+50*sb,'10 cm','#a3342c',26);
+out+=dimV(bx+160*sb+22,by+50*sb,by+90*sb,'40','#6b665e',22);
+// platter that doesn't fit
+const px=bx+160*sb+222, py=by+45*sb;
+out+=E('ellipse',{cx:px,cy:py,rx:17.5*sb,ry:12.5*sb,fill:'none',stroke:'#a3342c','stroke-width':3,'stroke-dasharray':'9 7'});
+out+=T(px,py+9,'?',{'text-anchor':'middle',fill:'#a3342c','font-weight':700,'font-size':34});
+out+=T(px,py-12.5*sb-16,'Platte 35 × 25',{'text-anchor':'middle',fill:'#a3342c','font-weight':700,'font-size':22});
+out+=T(px,py+12.5*sb+32,'passt nicht',{'text-anchor':'middle',fill:'#a3342c','font-size':22});
+out+=T(bx,by+90*sb+38,'Mitte nur 10 cm, belegt von Kranz, Brotkorb und Karaffe.',{'font-size':24,fill:'#4a4a44'});
+
+// ---- NACHHER ----
+const sa=4.9, ax=60, ay=716;
+out+=T(ax,ay-20,'NACHHER · gleicher Tisch 160 × 90 cm',{fill:'#1f3a2c','font-weight':700,'font-size':24,'letter-spacing':'2'});
+out+=plan(ax,ay,sa,'nach');
+const dx=ax+160*sa+22;
+out+=dimV(dx,ay,ay+30*sa,'30','#6b665e',24);
+out+=dimV(dx,ay+30*sa,ay+60*sa,'30 cm','#1f3a2c',32);
+out+=dimV(dx,ay+60*sa,ay+90*sa,'30','#6b665e',24);
+// callouts below the plan
+const by2=ay+90*sa;
+out+=lead(ax+80*sa, by2+70, ax+80*sa, ay+52*sa);
+out+=T(ax+80*sa, by2+98,'Platte längs, Schüsseln daneben',{'text-anchor':'middle','font-weight':700,'font-size':28,fill:'#1f3a2c'});
+out+=lead(ax+134.5*sa+50, by2+24, ax+134.5*sa, ay+78*sa);
+out+=T(ax+134.5*sa+50, by2+52,'Glas neben das Messer',{'text-anchor':'end','font-size':24,fill:'#2a2a26'});
+out+=lead(ax+10*sa, by2+24, ax+10*sa, ay+72*sa);
+out+=T(ax+10*sa-6, by2+52,'Zweig an die Stirnseite',{'font-size':24,fill:'#2a2a26'});
+// formula
+out+=E('rect',{x:60,y:1290,width:880,height:124,rx:18,fill:'#fcf8f3',stroke:'#d9cdbd','stroke-width':2});
+out+=T(500,1340,'90 cm Tisch − 2 × 30 cm Gedeck = 30 cm Mitte',{'text-anchor':'middle','font-size':34,'font-weight':700,fill:'#1f3a2c'});
+out+=T(500,1384,'Brotteller, Kranz und Brotkorb weg von der Mitte. Beispielmaße: miss nach.',{'text-anchor':'middle','font-size':22,fill:'#4a4a44'});
+document.getElementById('s').innerHTML=out;
+</script></body></html>
