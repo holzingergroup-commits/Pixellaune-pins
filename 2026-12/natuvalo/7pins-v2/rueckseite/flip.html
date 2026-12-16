@@ -1,0 +1,15 @@
+<!doctype html><html><head><style>
+html,body{margin:0;width:1000px;height:1500px;overflow:hidden;background:radial-gradient(circle at 50% 45%,#1a1c22,#030304)}
+#s{position:absolute;inset:0;perspective:2600px}
+#c{position:absolute;inset:0;transform-style:preserve-3d}
+.f{position:absolute;inset:0;backface-visibility:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.f img{width:1000px;height:1500px;display:block}
+#b{transform:rotateY(180deg)}
+#sh{position:absolute;inset:0;pointer-events:none}
+</style></head><body><div id="s"><div id="c"><div class="f" id="a"><img id="ia"></div><div class="f" id="b"><img id="ib"></div></div></div>
+<script>
+function set(a,b){document.getElementById('ia').src=a;document.getElementById('ib').src=b;}
+function draw(u,from){const e=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;const ang=from+180*e;const sc=1-0.12*Math.sin(Math.PI*u);
+document.getElementById('c').style.transform=`scale(${sc}) rotateY(${ang}deg)`;
+const sh=Math.abs(Math.sin(ang*Math.PI/180));document.querySelectorAll('.f img').forEach(i=>i.style.filter=`brightness(${1-0.45*sh})`);}
+</script></body></html>
