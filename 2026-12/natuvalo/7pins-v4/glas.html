@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="fonts.css"><style>
+html,body{margin:0;background:transparent;width:1000px;height:1500px;overflow:hidden}
+canvas{position:absolute;left:0;top:0}
+#h{position:absolute;right:56px;top:56px;width:520px;text-align:right;font:300 88px/0.98 'Josefin Sans';letter-spacing:2px;color:#fff;text-transform:uppercase;text-shadow:0 2px 24px rgba(0,10,60,.9)}
+#h em{display:block;font:italic 500 70px/1 'Cormorant Garamond';text-transform:none;letter-spacing:0;color:#ffd79a}
+#l{position:absolute;right:58px;top:246px;width:600px;text-align:right;color:#fff;font:500 31px/1.45 'Inter';text-shadow:0 1px 12px rgba(0,10,60,1)}
+#l b{color:#ffd79a;font-weight:600}
+#tip{position:absolute;right:52px;top:820px;width:420px;text-align:right;font:600 32px/1.25 'Inter';color:#dfe8ff;text-shadow:0 1px 10px rgba(0,10,60,1)}
+#foot{position:absolute;right:58px;bottom:22px;font:600 16px 'Josefin Sans';letter-spacing:5px;color:rgba(255,255,255,.7)}
+#ki{position:absolute;left:22px;bottom:16px;font:600 26px 'Inter';color:#fff;background:rgba(0,8,40,.62);border-radius:22px;padding:7px 16px}
+</style></head><body><canvas id="c" width="1000" height="1500"></canvas>
+<div id="h">Schnee<em>im Glas</em></div>
+<div id="l"><b>1</b> grobes Salz als Schnee<br><b>2</b> ein Tannenzweig, ein Zapfen<br><b>3</b> Mini-Lichterkette mit Batterie</div>
+<div id="tip">Batterie-Lichterkette<br>statt Kerze</div>
+<div id="foot">NATUVALO</div><div id="ki">KI-generiert</div>
+<script src="lib.js"></script><script>
+const ctx=document.getElementById('c').getContext('2d');
+function draw(t){ctx.clearRect(0,0,W,H);const u=t/5;
+ let g=ctx.createRadialGradient(760,300,50,760,300,620);g.addColorStop(0,'rgba(0,8,50,.55)');g.addColorStop(1,'rgba(0,8,50,0)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ const jx=375+40*u,jy=1150+20*u;
+ const b=Math.exp(-Math.pow((t-.4)/.3,2));
+ flare(ctx,jx,jy-80,100+380*b,.15+.85*b,'255,200,120');
+ _s=5;for(let k=0;k<16;k++){const x=jx-200+rnd()*400,y=jy-330+rnd()*420,ph=rnd()*6,f=2+rnd()*3;const v=Math.pow(Math.max(0,Math.sin(t*f+ph)),6)*fi(t,.7,.6);sparkle(ctx,x,y,16+14*rnd(),v,t,'255,215,150');}
+ // snowflake glints on the window
+ _s=9;for(let k=0;k<6;k++){const x=520+rnd()*440,y=60+rnd()*700,tk=1+rnd()*3.5;const v=Math.exp(-Math.pow((t-tk)/.2,2));sparkle(ctx,x,y,22,v,t,'200,220,255');}
+ setO('h',fi(t,.6,.8),18*(1-fi(t,.6,.8)));setO('l',fi(t,1.5,.7),10*(1-fi(t,1.5,.7)));setO('tip',fi(t,2.6,.6));setO('foot',1);setO('ki',1);}
+draw(4.9);
+</script></body></html>
