@@ -17,3 +17,5 @@ Atemablauf (durch die Nase ein, durch den Mund aus, bis 5 zählen, nur so tief w
 Schriften: Fraunces, Inter (SIL OFL).
 
 Rendern: `python3 bilder.py .`, `node shot.js spuren neujahr`, `node atem/film.js 0 250 <ordner>`, dann ffmpeg mit 25 fps.
+
+Korrektur v2 (28.12.2026): NAT-SPUREN nennt bei Nr. 1 nur noch „Vogel (Flügelabdruck)“ statt „Amsel beim Abflug“, weil die Art nur auf der Angabe der beobachtenden Person beruht. Sonst unverändert. v1 bleibt als Datei erhalten.
