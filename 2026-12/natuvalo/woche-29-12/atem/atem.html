@@ -2,7 +2,7 @@
 @font-face{font-family:Fr;src:url(../fonts/Fraunces-normal-600.woff2)}
 @font-face{font-family:In;src:url(../fonts/Inter-normal-600.woff2)}
 body{margin:0;background:#000}</style><canvas id="c" width="1000" height="1500"></canvas><script>
-// Atempause: 10-s-Schleife. t=0..5 s Sonne steigt (einatmen), 5..10 s sinkt (ausatmen).
+// Atempause v2: 60 s = sechs volle 10-s-Zyklen. Je Zyklus: t=0..5 s Sonne steigt (einatmen), 5..10 s sinkt (ausatmen).
 const W=1000,H=1500,L=1030,T=10,cv=document.getElementById('c'),g=cv.getContext('2d');
 let sd=7;const R=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
@@ -35,14 +35,18 @@ function scene(p,t){ // p 0 tief .. 1 hoch
  ti.globalCompositeOperation='source-over';ti.clearRect(0,0,W,H);ti.drawImage(trees,0,0);ti.globalCompositeOperation='source-in';ti.fillStyle=rgb(mix([14,12,34],[22,38,58],p));ti.fillRect(0,0,W,H);u.drawImage(tint,0,0);
 }
 function txt(s,x,y,f,o=1,col='#fff'){g.globalAlpha=o;g.font=f;g.textAlign='center';g.fillStyle=col;g.shadowColor='rgba(20,10,40,.55)';g.shadowBlur=22;g.fillText(s,x,y);g.shadowBlur=0;g.globalAlpha=1}
-window.draw=t=>{const p=.5-.5*Math.cos(2*Math.PI*t/T);scene(p,t);g.drawImage(up,0,0);
+window.draw=tt=>{const n=Math.floor(tt/T)%6,t=tt%T,p=.5-.5*Math.cos(2*Math.PI*t/T);scene(p,t);g.drawImage(up,0,0);
  for(let y=0;y<H-L;y+=2){const d=y/(H-L),k=(2+d*17)*(Math.sin(y*.16/(.35+d)+2*Math.PI*t*3/T)+.5*Math.sin(y*.07/(.3+d)-2*Math.PI*t*2/T));g.drawImage(up,0,Math.max(0,L-7-y*1.55),W,2,k-26,L+y,W+52,2.6)}
  // Lichtstraße auf dem Wasser
  const ry=L+(L-(862-p*400))/1.55;g.globalCompositeOperation='screen';for(let y=L+6;y<H;y+=7){const d=(y-L)/(H-L),a=Math.exp(-Math.pow((y-ry)/230,2))*(.34+.3*Math.sin(y*1.7+2*Math.PI*t*2/T)*Math.sin(y*.31)),w=(50+d*120)*(.7+.5*Math.abs(Math.sin(y*.9+2*Math.PI*t/T)));g.globalAlpha=Math.max(0,a);const q=g.createLinearGradient(500-w,0,500+w,0);q.addColorStop(0,'rgba(255,190,120,0)');q.addColorStop(.5,'rgba(255,225,160,1)');q.addColorStop(1,'rgba(255,190,120,0)');g.fillStyle=q;g.fillRect(500-w,y,2*w,4)}g.globalAlpha=1;g.globalCompositeOperation='source-over';
  let d=g.createLinearGradient(0,L,0,H);d.addColorStop(0,'rgba(20,16,50,.10)');d.addColorStop(1,'rgba(16,12,44,.62)');g.fillStyle=d;g.fillRect(0,L,W,H-L);
  for(let x=0;x<W;x+=250)for(let y=0;y<H;y+=250)g.drawImage(grain,x,y);
  txt('Atme mit der Sonne',500,150,'92px Fr');
- txt('6 Sonnenaufgänge = 1 Minute Pause',500,214,'38px In',.96);
+ txt('6 Atemzüge = 1 Minute Pause',500,214,'42px In',.98);
+ // Sechs kleine Sonnen: Atemzug n+1 von 6
+ for(let i=0;i<6;i++){const x=325+i*70,y=282,on=i<=n,f=i===n&&n>0?Math.min(1,t/.5):1;const c=on?`rgba(255,214,110,${.3+.7*f})`:'rgba(255,255,255,.42)';
+  g.shadowColor='rgba(20,10,40,.6)';g.shadowBlur=10;g.strokeStyle=c;g.fillStyle=c;g.lineWidth=4;g.beginPath();g.arc(x,y,12,0,7);on?g.fill():g.stroke();
+  if(on)for(let k=0;k<8;k++){const a=k*Math.PI/4;g.beginPath();g.moveTo(x+17*Math.cos(a),y+17*Math.sin(a));g.lineTo(x+24*Math.cos(a),y+24*Math.sin(a));g.stroke()}g.shadowBlur=0}
  const inn=t<5,lt=t%5,o=Math.min(1,.0+lt/.35+ (t<.01?1:0),(5-lt)/.35+ .0),oo=(t<.4)?1:(t>9.65?1:Math.max(.0,Math.min(1,o)));
  const word=(inn||t>9.65)?'Einatmen':'Ausatmen';
  // Zählpunkte 1–5

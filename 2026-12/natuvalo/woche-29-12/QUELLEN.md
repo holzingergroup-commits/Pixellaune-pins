@@ -19,3 +19,5 @@ Schriften: Fraunces, Inter (SIL OFL).
 Rendern: `python3 bilder.py .`, `node shot.js spuren neujahr`, `node atem/film.js 0 250 <ordner>`, dann ffmpeg mit 25 fps.
 
 Korrektur v2 (28.12.2026): NAT-SPUREN nennt bei Nr. 1 nur noch „Vogel (Flügelabdruck)“ statt „Amsel beim Abflug“, weil die Art nur auf der Angabe der beobachtenden Person beruht. Sonst unverändert. v1 bleibt als Datei erhalten.
+
+Korrektur NAT-ATEM v2 (29.12.2026, nach James-Befund 04 Zeile 51): 60 s statt 10 s, sechs volle Atemzüge im Film, dazu sechs kleine Sonnen als Fortschritt und „6 Atemzüge = 1 Minute Pause“. Gleiche Szene, 0 Credits, ohne Ton. SHA-256 567c36198aeb20be4d327b778ef76b3032e3efbe426cf0b013e6ca09744a2099. Rendern: `node atem/film.js 0 1500 <ordner>` (teilbar), dann ffmpeg 25 fps, libx264, zwei Durchgänge, 890 kbit/s. v1 bleibt als Datei erhalten, ihr Quellstand liegt in der Git-Historie.
